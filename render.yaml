@@ -1,0 +1,18 @@
+# APP2 on Render free web + Neon free Postgres (project app2-interiors).
+services:
+  - type: web
+    name: app2-interiors
+    runtime: node
+    plan: free
+    region: virginia
+    branch: main
+    buildCommand: npm ci && npm run db:setup && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: DATABASE_URL
+        sync: false
+      - key: TZ
+        value: UTC

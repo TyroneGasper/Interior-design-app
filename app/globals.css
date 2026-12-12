@@ -1,0 +1,30 @@
+@import "tailwindcss";
+
+/* Placeholder palette until APP2 has a brand: warm neutrals. Text pairs
+   checked >= 4.5:1 (WCAG 2.1 AA). */
+:root {
+  --background: #f7f4ef;
+  --surface: #ffffff;
+  --foreground: #2a2622;
+  --muted: #5f5850;
+  --border: #e3ddd4;
+  --accent: #8a4b2a;
+  --accent-foreground: #ffffff;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+}
