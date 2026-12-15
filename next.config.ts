@@ -17,6 +17,11 @@ const nextConfig: NextConfig = {
       },
     ];
   },
+  experimental: {
+    // Photo uploads go through a Server Action; phone photos can be several MB.
+    // lib/photos.ts enforces the real 15 MB limit with a clear message.
+    serverActions: { bodySizeLimit: "16mb" },
+  },
   turbopack: {
     rules: {
       "*.css": { loaders: ["@tailwindcss/turbopack"], as: "*.css" },
