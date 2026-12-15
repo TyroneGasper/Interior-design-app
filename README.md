@@ -13,4 +13,12 @@ hosted on Render (render.yaml). Same studio starter as Purchease.
 3. Open http://localhost:3000 (health check: /api/health).
 
 ## Checks
-`npm run typecheck`, `npm run lint`, `npm run build`. CI runs them on every pull request.
+`npm run typecheck`, `npm run lint`, `npm run build`, and `npm run verify`
+(end-to-end checks plus an accessibility scan against a running server on a
+throwaway database with `FILE_STORAGE=local`). CI runs them on every pull request.
+
+## What's built
+- Sprint 1: sign-up, sign-in (5 wrong passwords lock an email for 15 minutes),
+  sign-out; room and house photo upload. Photos are re-encoded (upright, max
+  2048 px, all metadata such as GPS removed), stored in a private bucket and
+  served only to their owner.

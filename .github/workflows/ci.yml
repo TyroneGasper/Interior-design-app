@@ -24,6 +24,9 @@ jobs:
           --health-cmd "pg_isready -U ci" --health-interval 5s --health-timeout 5s --health-retries 10
     env:
       DATABASE_URL: postgres://ci:ci@localhost:5432/app2
+      APP_ENV: test
+      FILE_STORAGE: local
+      TRUSTED_PROXY_HOPS: "0"
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -35,3 +38,11 @@ jobs:
       - run: npm run lint
       - run: npm run db:setup
       - run: npm run build
+      - name: Test-only session key
+        run: echo "JWT_SECRET=$(openssl rand -base64 48)" >> "$GITHUB_ENV"
+      - run: npx playwright install --with-deps chromium
+      - name: End-to-end checks
+        run: |
+          npm start > server.log 2>&1 &
+          npx wait-on -t 60000 http://localhost:3000/api/health
+          npm run verify

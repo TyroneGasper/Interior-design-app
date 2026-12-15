@@ -16,3 +16,24 @@ services:
         sync: false
       - key: TZ
         value: UTC
+      - key: APP_ENV
+        value: production
+      # Render's proxy appends the client address to X-Forwarded-For.
+      - key: TRUSTED_PROXY_HOPS
+        value: "1"
+      # Secrets below are set in the Render dashboard only, never in this public repo.
+      - key: JWT_SECRET
+        sync: false
+      # Photos: private Neon Object Storage bucket "photos" on the main branch.
+      - key: FILE_STORAGE
+        value: s3
+      - key: S3_BUCKET
+        value: photos
+      - key: S3_REGION
+        value: us-east-1
+      - key: S3_ENDPOINT
+        sync: false
+      - key: S3_ACCESS_KEY_ID
+        sync: false
+      - key: S3_SECRET_ACCESS_KEY
+        sync: false
